@@ -1,0 +1,8 @@
+# downstream TSTR utility probes (trip-mode and vehicle-count-class classifiers).
+# Composed into the compare tree at compare.downstream via the package directive in
+# configs/baselines.yaml — this is NOT a drop-in replacement for eval=default.
+enabled: false
+# cap on households used for fitting (null = all); the same cap applies to the
+# real-train TRTR reference so both sides see equally sized fits
+n_train: null
+seed: ${seed}

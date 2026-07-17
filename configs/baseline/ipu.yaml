@@ -1,0 +1,11 @@
+name: ipu
+impl:
+  _target_: diarybridge.baselines.ipu.IPUSynthesizer
+  household_controls: [area_type, home_type, home_ownership, hh_income_broad, n_vehicles, n_persons]
+  person_controls: [age, employment_status, license]
+  controls_source: test
+  tol: 1.0e-3
+  max_iters: 500
+  stall_eps: 1.0e-9
+  stall_patience: 10
+  drop_zero_target_household: true

@@ -1,0 +1,17 @@
+# Canonical DiaryBridge architecture (paper Section 5).
+name: selected
+n_layers: 4
+dim: 384
+n_heads: 6
+multiple_of: 32
+norm_eps: 1.0e-05
+dropout_rate: 0.1
+use_attn_dropout: true
+mlp_type: swiglu
+depth_scaled_init: true
+cond_type: adaln_zero
+noise_schedule: cosine
+schedule_eps: 0.0001
+antithetic_time_sampling: true
+legality_masking: true
+field_embeddings: true

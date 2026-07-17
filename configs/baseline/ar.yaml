@@ -1,0 +1,15 @@
+defaults:
+  - /model@impl.model: ar
+  - /training@impl.training: default
+  - /sampling@impl.sampling: default
+
+name: ar
+impl:
+  _target_: diarybridge.baselines.ar.ARSynthesizer
+  processed_dir: ${processed_dir}
+  workdir: ${output_dir}/baselines/ar_workdir
+  seed: ${seed}
+  training:
+    # training/default.yaml interpolates ${paths.output_dir}, which does not exist in
+    # the baselines config; the synthesizer overrides workdir anyway
+    workdir: ${output_dir}/baselines/ar_workdir

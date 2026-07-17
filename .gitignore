@@ -1,0 +1,9 @@
+/outputs/
+/data/
+/multirun/
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+checkpoints/
+.DS_Store

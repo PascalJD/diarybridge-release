@@ -1,0 +1,18 @@
+defaults:
+  - data: bmc
+  - features: paper
+  - model: selected
+  - training: default
+  - sampling: default
+  - eval: default
+  - _self_
+
+seed: 0
+
+paths:
+  processed_dir: data/processed/${variant_tag:${data.name},${data.cap_policy},${data.time_bin_minutes}}
+  output_dir: outputs
+
+hydra:
+  job:
+    chdir: false

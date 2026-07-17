@@ -1,0 +1,51 @@
+name: bmc
+zip_path: data/rts_bmc.zip
+raw_dir: data/raw
+processed_dir: ${paths.processed_dir}
+cache_tables: true
+time_bin_minutes: 30
+tables:
+  household: household_bmc.xlsx
+  person: person_bmc.xlsx
+  vehicle: vehicle_bmc.xlsx
+  trip: trip_bmc.xlsx
+dictionary: RTS_Public_File_data_dictionary.xlsx
+expected_shapes:
+  household: [8313, 66]
+  person: [17858, 80]
+  vehicle: [15311, 10]
+  trip: [59913, 60]
+columns:
+  household_id: household_id
+  person_id: person_id
+  persno: persno
+  vehnum: vehnum
+  tripno: tripno
+  departure_time: departure_time_hhmm
+  co_member_prefix: hh_member
+caps:
+  vehicles: 6
+  persons: 8
+  trips: 12
+cap_policy: drop
+split_ratios:
+  train: 0.8
+  val: 0.1
+  test: 0.1
+expected_stats:
+  n_household_days: 8313
+  n_persons: 17858
+  n_vehicles: 15311
+  n_trips: 59913
+  persons_per_hh_mean: 2.15
+  persons_per_hh_p99: 6
+  vehicles_per_hh_mean: 1.84
+  vehicles_per_hh_p99: 5
+  trips_per_person_mean: 3.35
+  trips_per_person_p99: 11
+  hh_over_person_cap: 2
+  hh_over_vehicle_cap: 28
+  person_days_over_trip_cap: 87
+  encoded_length: 558
+mean_round_decimals: 2
+percentile: 99

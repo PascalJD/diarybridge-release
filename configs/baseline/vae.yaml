@@ -1,0 +1,17 @@
+name: vae
+impl:
+  _target_: diarybridge.baselines.vae.VAESynthesizer
+  d_embed: 32
+  enc_hidden: [512, 256]
+  d_latent: 64
+  dec_hidden: [256, 512]
+  lr: 1.0e-3
+  weight_decay: 1.0e-4
+  batch_size: 256
+  max_epochs: 200
+  patience: 20
+  beta: 1.0
+  kl_warmup_steps: 2000
+  temperature: 1.0
+  sample_batch: 512
+  seed: ${seed}

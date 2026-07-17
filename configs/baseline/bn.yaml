@@ -1,0 +1,9 @@
+name: bn
+impl:
+  _target_: diarybridge.baselines.bn.BNSynthesizer
+  max_indegree: 3
+  equivalent_sample_size: 5.0
+  vehicle_parents: [hh_income_broad, n_vehicles]
+  person_context: [age, employment_status]
+  table_alpha: 0.5
+  backoff_min_count: 25

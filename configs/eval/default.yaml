@@ -1,0 +1,26 @@
+completion_households: 256
+completion_num_steps: 128
+test_modes: [count_first, joint]
+metrics:
+  srmse_cells:
+    - [household.area_type, n_vehicles]
+    - [household.home_type, n_vehicles]
+    - [household.home_ownership, n_vehicles]
+    - [household.hh_income_broad, n_vehicles]
+    - [person.age, person.license]
+  sampling_zero_pattern: [hh, count_v, count_p]
+  dcr_max_rows: 2000
+  dcr_block_bytes: 134217728
+  dcr_bins: 40
+  seed: ${seed}
+  joint_travel:
+    require_reciprocal: true
+    # deprecated: boolean mode_equal maps to mode_compat exact (true) / agnostic
+    # (false) and is ignored when mode_compat is set
+    mode_equal: true
+    mode_compat: class
+    # driver/passenger codes of the same private-vehicle class, RTS data dictionary
+    # TRAVEL_MODE: 4 "Auto (driver)" <-> 5 "Auto (passenger)"; the codebook's only
+    # such split (3 "Motorcycle" has no passenger code)
+    mode_class_pairs: [[4, 5]]
+    time_tolerance_bins: 1

@@ -1,0 +1,12 @@
+mode: count_first
+num_steps: 512
+phase1_steps: 64
+temperature: 1.0
+grid: cosine
+num_samples: 1024
+batch_size: 256
+use_ema: true
+checkpoint_dir: null
+print_examples: 3
+# ban [MISSING] during sampling; shared by the diffusion and AR samplers
+suppress_missing: true

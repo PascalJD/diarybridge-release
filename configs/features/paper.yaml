@@ -1,0 +1,50 @@
+# hhtype, o_activity_recode and d_activity_recode are unusable in this export
+# (all-NaN / blank); hh_income_broad, o_activity and d_activity substitute them.
+household:
+  - {name: area_type, kind: categorical, missing_codes: [-9]}
+  - {name: home_type, kind: categorical, missing_codes: [-9]}
+  - {name: home_ownership, kind: categorical, missing_codes: [-9]}
+  - {name: hh_income_broad, kind: categorical, missing_codes: [-9]}
+vehicle:
+  - {name: bodytype, kind: categorical, missing_codes: [-9]}
+  - {name: fueltype, kind: categorical, missing_codes: [-9]}
+  - name: year
+    kind: binned
+    missing_codes: [-9]
+    bin_edges: [1990, 1995, 2000, 2005, 2010, 2015, 2020, 2025]
+  - {name: tolltransponder, kind: categorical, missing_codes: [-9]}
+person:
+  - name: age
+    kind: binned
+    missing_codes: [-9]
+    bin_edges: [5, 16, 18, 25, 35, 45, 55, 65, 75]
+  - {name: gender, kind: categorical, missing_codes: [-9]}
+  - name: employment_status
+    kind: categorical
+    missing_codes: [-9]
+    na_rule: {field: age, below: 16}
+    population: "16+"
+  - name: license
+    kind: categorical
+    missing_codes: [-9]
+    na_rule: {field: age, below: 15}
+    population: "15+"
+  - name: disability
+    kind: categorical
+    missing_codes: [-9]
+    na_rule: {field: age, below: 5}
+    population: "5+"
+trip:
+  - {name: o_activity, kind: categorical, missing_codes: [-9]}
+  - {name: d_activity, kind: categorical, missing_codes: [-9]}
+  - {name: travel_mode, kind: categorical, missing_codes: []}
+  - name: departure_time_hhmm
+    kind: binned
+    missing_codes: []
+    transform: hhmm_to_minutes
+    bin_edges:
+      start: ${data.time_bin_minutes}
+      stop: 1440
+      step: ${data.time_bin_minutes}
+  # derived from hh_member1..8: bitmask over person slots of household members on the trip
+  - {name: co_travelers, kind: bitmask, missing_codes: [-9]}
