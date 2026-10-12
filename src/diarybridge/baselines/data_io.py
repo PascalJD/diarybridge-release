@@ -342,10 +342,3 @@ def write_samples(
     np.save(out_dir / "samples.npy", tokens.astype(np.int32))
     with (out_dir / "meta.json").open("w") as f:
         json.dump(meta, f, indent=1, default=_json_default)
-
-
-def read_samples(sample_dir: str | Path) -> tuple[np.ndarray, dict[str, Any]]:
-    sample_dir = Path(sample_dir)
-    tokens = np.load(sample_dir / "samples.npy")
-    meta = json.loads((sample_dir / "meta.json").read_text())
-    return tokens, meta

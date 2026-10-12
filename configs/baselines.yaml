@@ -1,48 +1,13 @@
 defaults:
-  - baseline: resample
-  - eval@compare.downstream: downstream
+  - baseline: bn
   - _self_
 
 seed: 0
 split: train
-action: fit_sample
+action: fit
 n_samples: 8201
 processed_dir: data/processed/bmc_drop_t30
 output_dir: outputs
-
-compare:
-  # reference split for fit/DCR/ceiling: test for final tables, val for development
-  ref_split: test
-  samples_glob: outputs/samples/*
-  # outputs/eval/report.md belongs to core evaluate.py; the leaderboard lives one level down
-  eval_dir: outputs/eval/compare
-  round_decimals: 4
-  # multi-seed aggregation and LaTeX export (both off by default)
-  multi_seed: false
-  latex: false
-  tables_dir: outputs/eval/tables
-  completion_csv: outputs/completion/completion.csv
-  metrics:
-    srmse_cells:
-      - [household.area_type, n_vehicles]
-      - [household.home_type, n_vehicles]
-      - [household.home_ownership, n_vehicles]
-      - [household.hh_income_broad, n_vehicles]
-      - [person.age, person.license]
-    sampling_zero_pattern: [hh, count_v, count_p]
-    dcr_max_rows: 2000
-    dcr_block_bytes: 134217728
-    dcr_bins: 40
-    seed: ${seed}
-    joint_travel:
-      require_reciprocal: true
-      # deprecated: boolean mode_equal maps to mode_compat exact/agnostic and is
-      # ignored when mode_compat is set
-      mode_equal: true
-      mode_compat: class
-      # RTS TRAVEL_MODE 4 "Auto (driver)" <-> 5 "Auto (passenger)"; see eval/default.yaml
-      mode_class_pairs: [[4, 5]]
-      time_tolerance_bins: 1
 
 hydra:
   job:

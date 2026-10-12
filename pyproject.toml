@@ -19,7 +19,7 @@ dependencies = [
 
 [project.optional-dependencies]
 gpu = ["jax[cuda12]>=0.4.30; sys_platform == 'linux'"]
-baselines = ["pgmpy>=1.0,<2.0", "ctgan>=0.10,<0.12", "scikit-learn>=1.4,<2.0"]
+baselines = ["pgmpy>=1.0,<2.0"]
 
 [build-system]
 requires = ["hatchling"]

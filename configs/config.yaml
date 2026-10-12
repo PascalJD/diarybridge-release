@@ -4,7 +4,6 @@ defaults:
   - model: selected
   - training: default
   - sampling: default
-  - eval: default
   - _self_
 
 seed: 0

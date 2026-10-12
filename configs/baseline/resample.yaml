@@ -1,3 +1,0 @@
-name: resample
-impl:
-  _target_: diarybridge.baselines.resample.Resample

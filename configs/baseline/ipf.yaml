@@ -1,8 +1,0 @@
-name: ipf
-impl:
-  _target_: diarybridge.baselines.ipf.IPFSynthesizer
-  controls: [area_type, home_type, home_ownership, hh_income_broad, n_vehicles, n_persons]
-  controls_source: test  # leaks test marginals by design (transfer framing); use val for untouched-test comparisons
-  tol: 1.0e-4
-  max_iters: 200
-  drop_zero_target: true

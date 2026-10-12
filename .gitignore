@@ -7,3 +7,7 @@ __pycache__/
 *.egg-info/
 checkpoints/
 .DS_Store
+/tests/
+/.pytest_cache/
+/.ruff_cache/
+/results/

@@ -9,7 +9,6 @@ import numpy as np
 from omegaconf import DictConfig, OmegaConf
 
 from diarybridge.baselines.data_io import Artifacts, write_samples
-from diarybridge.baselines.protocol import Synthesizer
 
 ROOT = Path(__file__).resolve().parents[3]
 
@@ -25,8 +24,6 @@ def run(cfg: DictConfig) -> Path:
 
     artifacts = Artifacts.load(_resolve(cfg.processed_dir))
     synth = hydra.utils.instantiate(cfg.baseline.impl)
-    if not isinstance(synth, Synthesizer):
-        raise TypeError(f"{type(synth)!r} does not implement Synthesizer")
 
     ckpt_dir = _resolve(cfg.output_dir) / "baselines" / cfg.baseline.name
     sample_dir = _resolve(cfg.output_dir) / "samples" / cfg.baseline.name

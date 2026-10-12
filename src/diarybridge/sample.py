@@ -275,7 +275,6 @@ def write_sample_outputs(
             len(tokens),
         )
     meta = {**meta, "undecodable_rows": undecodable}
-    # samples.npy + meta.json is the eval-harness contract (eval.compare discovery)
     write_samples(out_dir, tokens, meta)
     payload = [household_to_json(h, artifacts.spec) for h in households]
     (out_dir / "samples.json").write_text(json.dumps(payload, indent=1))

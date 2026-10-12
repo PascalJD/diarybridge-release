@@ -25,7 +25,6 @@ from diarybridge.data.schema import (
     Value,
     bin_label,
 )
-from diarybridge.eval.compare import latex_escape
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
@@ -36,6 +35,23 @@ LEGEND_MD = "_— marks a [MISSING] or [NA] survey value._"
 LEGEND_TEX = (
     r"\par\smallskip\noindent\footnotesize --- marks a [MISSING] or [NA] survey value."
 )
+
+_LATEX_SPECIALS = {
+    "&": r"\&",
+    "%": r"\%",
+    "$": r"\$",
+    "#": r"\#",
+    "_": r"\_",
+    "{": r"\{",
+    "}": r"\}",
+    "~": r"\textasciitilde{}",
+    "^": r"\textasciicircum{}",
+    "\\": r"\textbackslash{}",
+}
+
+
+def latex_escape(text: str) -> str:
+    return "".join(_LATEX_SPECIALS.get(ch, ch) for ch in str(text))
 
 
 def _co_j(spec: EncodingSpec) -> int:
